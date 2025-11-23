@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ENX – Energy Contribution Protocol</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050c18;
+      --card: #0f1826;
+      --accent: #ffcc4a;
+      --text: #f5f7fb;
+      --muted: #a9b3c8;
+      --primary: #1f7aff;
+      --radius-xl: 24px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top left, #172238 0, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0.16em;
+    }
+    .logo span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+      transition: color .2s ease;
+    }
+    nav a:hover { color: #ffffff; }
+    nav a.highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* BÖLÜM 1 – HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(32px, 4vw, 42px);
+      margin-bottom: 16px;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .tagline {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+    .tagline span { color: var(--accent); }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .15s ease, box-shadow .15s ease,
+                  background .15s ease, border-color .15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #41b3ff);
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+    }
+    .btn-ghost {
+      border-color: rgba(255,255,255,0.25);
+      color: var(--muted);
+      background: transparent;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.5);
+      color: #ffffff;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* HERO 3D PLUG */
+    .hero-device {
+      background: linear-gradient(145deg, #101b2b, #151f30);
+      border-radius: 32px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-device::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(65,179,255,0.08) 0, transparent 55%),
+        radial-gradient(circle at 120% 20%, rgba(255,204,74,0.1) 0, transparent 60%);
+      opacity: .8;
+    }
+    .plug-wrapper { position: relative; z-index: 1; }
+    .plug {
+      width: 260px;
+      height: 260px;
+      border-radius: 32px;
+      background: radial-gradient(circle at 30% 0%, #ffffff 0, #e3e5ee 40%, #c6cada 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      position: relative;
+      box-shadow:
+        0 26px 40px rgba(0,0,0,0.45),
+        0 4px 0 rgba(255,255,255,0.35) inset;
+    }
+    .plug-ring {
+      width: 210px;
+      height: 210px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 0%, #fffbe5 0, #ffe18f 30%, #ffcc4a 55%, #f7b528 70%, transparent 72%);
+      box-shadow: 0 0 40px rgba(255,204,74,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .plug-core {
+      width: 150px;
+      height: 150px;
+      border-radius: 24px;
+      background: #f5f6fb;
+      box-shadow:
+        inset 0 0 16px rgba(0,0,0,0.12),
+        0 10px 18px rgba(0,0,0,0.24);
+      position: relative;
+    }
+    .pin {
+      position: absolute;
+      width: 14px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(180deg,#f7d57a,#b58525);
+    }
+    .pin.top { top: 12px; left: 50%; transform: translateX(-50%); }
+    .pin.bottom { bottom: 12px; left: 50%; transform: translateX(-50%); }
+    .hole {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #1b2740;
+      box-shadow: inset 0 0 4px rgba(0,0,0,0.6);
+    }
+    .hole.left { left: 34px; top: 50%; transform: translateY(-50%); }
+    .hole.right { right: 34px; top: 50%; transform: translateY(-50%); }
+    .logo-mark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 3px solid #1b4fdd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1b4fdd;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .device-caption {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pill-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .pill {
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      backdrop-filter: blur(6px);
+      background: rgba(8,15,30,0.6);
+    }
+
+    /* COMMON SECTION STYLES */
+    .section-title {
+      margin-top: 52px;
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 20px;
+    }
+    .col {
+      background: radial-gradient(circle at top, rgba(255,255,255,0.04) 0, rgba(7,12,24,0.95) 40%);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+    .col::before {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(65,179,255,0.16) 0, transparent 65%);
+      top: -60px;
+      right: -40px;
+      opacity: .7;
+    }
+    .col h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .col p {
+      font-size: 13px;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* BÖLÜM 2 – TECHNOLOGY LAYERS */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .step {
+      background: linear-gradient(150deg,#131c2e,#0b1423);
+      border-radius: 22px;
+      padding: 18px 16px 20px;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+    .step::before {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,204,74,0.18) 0, transparent 70%);
+      top: -40px; left: -10px;
+    }
+    .step-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle,#2b406a 0,#162135 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 18px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.7);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+    }
+    .step h4 {
+      font-size: 14px;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .step p {
+      font-size: 12px;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* BÖLÜM 3 – ECOSYSTEM ROLES */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .role {
+      background: linear-gradient(145deg,#111a2a,#0b111f);
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.7);
+      position: relative;
+    }
+    .role-badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .role h3 { font-size: 15px; margin-bottom: 6px; }
+    .role p { font-size: 13px; color: var(--muted); }
+
+    /* BÖLÜM 4 – TOKEN / INVESTOR */
+    .token-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 28px;
+      margin-top: 18px;
+    }
+    @media (max-width: 900px) {
+      .token-row { grid-template-columns: 1fr; }
+    }
+    .token-card {
+      background: linear-gradient(150deg,#121b2b,#090f1a);
+      border-radius: 26px;
+      padding: 20px 20px 22px;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+      position: relative;
+      overflow: hidden;
+    }
+    .token-card::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(65,179,255,0.22) 0, transparent 65%),
+        radial-gradient(circle at 90% 100%, rgba(255,204,74,0.18) 0, transparent 60%);
+      inset: -40px auto auto -40px;
+      opacity: .9;
+    }
+    .token-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .token-card p,
+    .token-card ul {
+      font-size: 13px;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+    .token-card ul { padding-left: 18px; margin-top: 6px; }
+    .token-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .token-pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--muted);
+      background: rgba(10,15,30,0.8);
+    }
+
+    footer {
+      margin-top: 56px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      opacity: .7;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo"><span>ENX</span></div>
+      <nav>
+        <a href="#vision">Vision</a>
+        <a href="#tech">Technology</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#token" class="highlight">Token & Capital</a>
+      </nav>
+    </header>
+
+    <!-- BÖLÜM 1 – BIG VISION -->
+    <section class="hero" id="vision">
+      <div>
+        <div class="hero-kicker">FOUNDERS VISION</div>
+        <h1>ENX — Energy Contribution Protocol</h1>
+        <p class="subtitle">
+          ENX turns <strong>energy contribution</strong> into a digital asset.
+          Every socket becomes a node, every user becomes a contributor,
+          every action becomes measurable value.
+        </p>
+        <p class="tagline">
+          <span>“Plug In • Contribute • Earn”</span> — the first global standard that tokenizes
+          energy behaviour instead of pure consumption.
+        </p>
+        <div class="cta-row">
+          <a href="#tech" class="btn btn-primary">Explore the ENX Architecture</a>
+          <a href="#token" class="btn btn-ghost">See Token & Investor Model</a>
+        </div>
+        <p class="hero-meta">
+          From <strong>Energy → Data → Value</strong>.  
+          Bitcoin spent electricity to create digital gold. ENX rewards saved,
+          shared and intelligently used energy to create <strong>digital energy</strong>.
+        </p>
+      </div>
+
+      <!-- 3D LOOK SMART PLUG -->
+      <aside class="hero-device" aria-label="ENX Smart Plug">
+        <div class="plug-wrapper">
+          <div class="plug">
+            <div class="plug-ring">
+              <div class="plug-core">
+                <div class="pin top"></div>
+                <div class="pin bottom"></div>
+                <div class="hole left"></div>
+                <div class="hole right"></div>
+                <div class="logo-mark">E</div>
+              </div>
+            </div>
+          </div>
+          <p class="device-caption">
+            ENX Smart Plug turns real-world energy behaviour into on-chain contribution data.
+          </p>
+          <div class="pill-row">
+            <div class="pill">Smart Plug Layer</div>
+            <div class="pill">Proof-of-Contribution (PoC)</div>
+            <div class="pill">e-Mobility Layer</div>
+            <div class="pill">XP Contribution Layer</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- BÖLÜM 2 – TECHNOLOGY ARCHITECTURE -->
+    <section id="tech">
+      <div class="section-kicker">SECTION 2 · TECHNOLOGY</div>
+      <h2 class="section-title">ENX Technology Stack – From Socket to Chain</h2>
+      <p class="subtitle" style="max-width:720px;">
+        ENX is a multi-layer architecture that converts live energy behaviour into a verified,
+        tokenized value stream. Hardware, connectivity, oracle logic and smart contracts work as
+        a single premium infrastructure.
+      </p>
+
+      <div class="pipeline">
+        <article class="step">
+          <div class="step-icon">🔌</div>
+          <h4>Smart Plug Layer</h4>
+          <p>
+            ENX Smart Plugs act as independent nodes.  
+            They do not sell electricity; they sense contribution behaviour:
+            uptime, availability window, demand density and sharing potential.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-icon">📡</div>
+          <h4>Secure Connectivity Layer</h4>
+          <p>
+            Encrypted Wi-Fi / BLE channels push signed contribution packets into the ENX network.  
+            Each device carries a hardware-bound ID and on-chain device signature.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-icon">🧮</div>
+          <h4>Proof-of-Contribution (PoC) Engine</h4>
+          <p>
+            Device + user + location + time + behaviour are processed by the PoC model.  
+            The system measures <strong>contribution capacity</strong> instead of raw consumption.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-icon">🪙</div>
+          <h4>ECP → ENX Conversion</h4>
+          <p>
+            All Energy Contribution Points (ECP) are settled periodically via smart contracts
+            and converted into ENX tokens. The more the network grows, the more scarce the
+            token emission becomes.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-icon">🚗</div>
+          <h4>e-Mobility Layer</h4>
+          <p>
+            EV charging sessions, driving patterns and shared charging spots are treated as
+            contribution feeds. Smoothing urban load curves becomes a rewarded behaviour.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-icon">📊</div>
+          <h4>XP Behaviour Layer</h4>
+          <p>
+            Every action stacks XP, which influences future ECP yields.  
+            This creates a long-term, game-theoretic incentive loop for
+            sustainable behaviour.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3 – ECOSYSTEM MODEL -->
+    <section id="ecosystem">
+      <div class="section-kicker">SECTION 3 · ECOSYSTEM</div>
+      <h2 class="section-title">ENX Ecosystem – Who Wins and How</h2>
+      <p class="subtitle" style="max-width:720px;">
+        ENX is not a one-sided utility. It is a three-sided value network where producers,
+        consumers and investors all share the upside of a more efficient, fair and measurable
+        energy economy.
+      </p>
+
+      <div class="role-grid">
+        <article class="role">
+          <div class="role-badge">ROLE · PRODUCER</div>
+          <h3>Socket Owners / Hosts</h3>
+          <p>
+            Home users, cafés, offices, municipalities.  
+            By making their sockets ENX-active, they create contribution data and earn ENX
+            from every verified availability window and sharing pattern.
+          </p>
+        </article>
+
+        <article class="role">
+          <div class="role-badge">ROLE · CONSUMER</div>
+          <h3>Energy Users & EV Drivers</h3>
+          <p>
+            Smartphones, laptops, scooters, EVs and micro-devices.  
+            Consumers benefit from dense, community-driven access to power while their
+            smart usage behaviour feeds the XP & PoC engines.
+          </p>
+        </article>
+
+        <article class="role">
+          <div class="role-badge">ROLE · INVESTOR</div>
+          <h3>Capital Partners & Token Holders</h3>
+          <p>
+            Liquidity providers, green funds and strategic partners back the physical
+            deployment of plugs and infrastructure. In return, they share the upside of the
+            global ENX contribution volume.
+          </p>
+        </article>
+
+        <article class="role">
+          <div class="role-badge">ROLE · PROTOCOL</div>
+          <h3>ENX Protocol</h3>
+          <p>
+            Verifies data, mints XP and ENX, manages burn & scarcity mechanisms,
+            and anchors the entire network to a transparent, auditable ledger.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4 – TOKEN & INVESTOR MODEL -->
+    <section id="token">
+      <div class="section-kicker">SECTION 4 · TOKEN & CAPITAL</div>
+      <h2 class="section-title">ENX Token & Investor Model – Capital for Contribution</h2>
+      <p class="subtitle" style="max-width:720px;">
+        ENX is designed as a <strong>Proof-of-Contribution asset</strong>.  
+        Value does not come from speculation alone, but from the aggregated, measurable
+        contribution of millions of sockets, drivers and behaviour patterns.
+      </p>
+
+      <div class="token-row">
+        <article class="token-card">
+          <h3>Tokenomics Overview</h3>
+          <p>
+            ENX has a capped supply and a dynamic, contribution-driven emission curve.
+            New tokens are issued only when verifiable contribution enters the system.
+          </p>
+          <ul>
+            <li>Community Rewards – producers & consumers</li>
+            <li>Infrastructure & R&amp;D fund</li>
+            <li>Strategic & macro investors pool</li>
+            <li>Social Energy Fund for under-served regions</li>
+          </ul>
+          <div class="token-pill-row">
+            <div class="token-pill">Proof-of-Contribution (PoC)</div>
+            <div class="token-pill">ECP & XP Driven Emission</div>
+            <div class="token-pill">Automatic Burn on Transfers</div>
+          </div>
+        </article>
+
+        <article class="token-card">
+          <h3>Investor Perspective</h3>
+          <p>
+            Investors are not just speculators — they finance the rollout of the
+            global ENX infrastructure and share the upside of:
+          </p>
+          <ul>
+            <li>Growing contribution volume (more ECP → more ENX demand)</li>
+            <li>Rising network density (more sockets, more data, more fees)</li>
+            <li>
+              Integration with ESG / carbon markets through verifiable
+              energy efficiency data.
+            </li>
+          </ul>
+          <p style="margin-top:8px;">
+            In short: ENX converts <strong>capital into infrastructure</strong> and
+            <strong>infrastructure into measurable contribution</strong>, closing the loop
+            between money, energy and society.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      ENX — Energy Contribution Protocol · Draft ICO / Investor Deck – Section 1–4  
+      This page is a visual & conceptual overview, not a legal prospectus.
+    </footer>
+  </div>
+</body>
+</html>
